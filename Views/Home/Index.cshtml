@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Registro de Jugadores LoL";
+}
+
+<h2 class="text-center">Registro de Jugadores de LoL</h2>
+
+<form asp-action="RegistrarJugador" asp-controller="Home" method="post">
+    <div class="form-group">
+        <label for="Nombre">Nombre:</label>
+        <input type="text" class="form-control" id="Nombre" name="Nombre" required />
+    </div>
+    <div class="form-group">
+        <label for="Edad">Edad:</label>
+        <input type="number" class="form-control" id="Edad" name="Edad" required />
+    </div>
+    <div class="form-group">
+        <label for="Frecuencia">Frecuencia de juego:</label>
+        <select class="form-control" id="Frecuencia" name="Frecuencia" required>
+            <option value="Diario">Diario</option>
+            <option value="Semanal">Semanal</option>
+            <option value="Mensual">Mensual</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="AñosJuego">Años de juego:</label>
+        <input type="number" class="form-control" id="AñosJuego" name="AñosJuego" required />
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Enviar</button>
+</form>
+
+@if (ViewData["mensaje"] != null)
+{
+    <div class="alert alert-success mt-3">
+        @ViewData["mensaje"]
+    </div>
+}
